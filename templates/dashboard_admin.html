@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | Hospital Portal{% endblock %}
+
+{% block page_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+  <div>
+    <h1 class="hp-page-title h4 mb-1">Admin dashboard</h1>
+    <div class="hp-subtitle small">Manage users and approvals</div>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary btn-sm" href="/admin/"><i class="bi bi-gear me-1"></i>Django admin</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-12 col-md-4">
+    <div class="hp-card p-3 hp-stat">
+      <div>
+        <div class="text-muted small">Total users</div>
+        <div class="h3 mb-0">{{ count_users }}</div>
+      </div>
+      <div class="hp-icon bg-primary-subtle text-primary">
+        <i class="bi bi-people"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-4">
+    <div class="hp-card p-3 hp-stat">
+      <div>
+        <div class="text-muted small">Pending staff approvals</div>
+        <div class="h3 mb-0">{{ count_pending_staff }}</div>
+      </div>
+      <div class="hp-icon bg-warning-subtle text-warning">
+        <i class="bi bi-person-exclamation"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-4">
+    <div class="hp-card p-3 hp-stat">
+      <div>
+        <div class="text-muted small">Active staff</div>
+        <div class="h3 mb-0">{{ count_staff }}</div>
+      </div>
+      <div class="hp-icon bg-success-subtle text-success">
+        <i class="bi bi-person-check"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hp-card p-3 p-md-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h6 mb-0"><i class="bi bi-person-lines-fill me-2"></i>Pending staff accounts</h2>
+    <a class="btn btn-outline-secondary btn-sm" href="/admin/accounts/user/?is_approved__exact=0">
+      Review in admin
+    </a>
+  </div>
+
+  {% if pending_staff %}
+    <div class="table-responsive">
+      <table class="table table-hover hp-table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Email</th>
+            <th>Joined</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in pending_staff %}
+            <tr>
+              <td class="fw-semibold">{{ u.username }}</td>
+              <td><span class="badge text-bg-light border text-dark">{{ u.role }}</span></td>
+              <td class="text-muted">{{ u.email|default:"-" }}</td>
+              <td class="text-muted">{{ u.date_joined|date:"Y-m-d H:i" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="hp-empty">No pending staff approvals.</div>
+  {% endif %}
+</div>
+{% endblock %}

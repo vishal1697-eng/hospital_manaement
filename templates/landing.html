@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Hospital Portal{% endblock %}
+
+{% block page_content %}
+<div class="hp-hero hp-card p-4 p-md-5 mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-12 col-lg-7">
+      <div class="d-inline-flex align-items-center gap-2 mb-3">
+        <span class="badge text-bg-primary"><i class="bi bi-heart-pulse me-1"></i>Trusted care</span>
+        <span class="badge text-bg-light text-dark border"><i class="bi bi-shield-check me-1"></i>Secure records</span>
+      </div>
+
+      <h1 class="hp-page-title display-6 mb-2">Welcome to Hospital Portal</h1>
+      <p class="hp-subtitle mb-4">
+        A clean, patient-friendly platform to book appointments, manage prescriptions, and track lab reports &mdash;
+        built for doctors, patients, and lab staff.
+      </p>
+
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary btn-lg" href="{% url 'login' %}">
+          <i class="bi bi-box-arrow-in-right me-1"></i>Login
+        </a>
+        <a class="btn btn-outline-primary btn-lg" href="{% url 'register' %}">
+          <i class="bi bi-person-plus me-1"></i>Register
+        </a>
+      </div>
+
+      <div class="text-muted small mt-3">
+        Please login or register to continue.
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+      <div class="row g-3">
+        <div class="col-12">
+          <div class="hp-mini hp-card p-3">
+            <div class="d-flex align-items-start gap-3">
+              <div class="hp-icon bg-primary-subtle text-primary">
+                <i class="bi bi-calendar2-check"></i>
+              </div>
+              <div>
+                <div class="fw-semibold">Appointments</div>
+                <div class="text-muted small">Find available slots and track status in one place.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="hp-mini hp-card p-3">
+            <div class="d-flex align-items-start gap-3">
+              <div class="hp-icon bg-success-subtle text-success">
+                <i class="bi bi-file-earmark-medical"></i>
+              </div>
+              <div>
+                <div class="fw-semibold">Prescriptions</div>
+                <div class="text-muted small">Upload and download prescriptions with approvals.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="hp-mini hp-card p-3">
+            <div class="d-flex align-items-start gap-3">
+              <div class="hp-icon bg-warning-subtle text-warning">
+                <i class="bi bi-clipboard2-pulse"></i>
+              </div>
+              <div>
+                <div class="fw-semibold">Lab reports</div>
+                <div class="text-muted small">Upload reports and view approved results.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-12 col-lg-4">
+    <div class="hp-card p-4 h-100">
+      <div class="hp-icon-lg bg-primary-subtle text-primary mb-3"><i class="bi bi-person-heart"></i></div>
+      <h2 class="h5 mb-2">For patients</h2>
+      <p class="text-muted mb-0">Book slots, check status, and access medical history from anywhere.</p>
+    </div>
+  </div>
+  <div class="col-12 col-lg-4">
+    <div class="hp-card p-4 h-100">
+      <div class="hp-icon-lg bg-success-subtle text-success mb-3"><i class="bi bi-person-badge"></i></div>
+      <h2 class="h5 mb-2">For doctors</h2>
+      <p class="text-muted mb-0">Manage availability, update appointment status, and upload prescriptions.</p>
+    </div>
+  </div>
+  <div class="col-12 col-lg-4">
+    <div class="hp-card p-4 h-100">
+      <div class="hp-icon-lg bg-warning-subtle text-warning mb-3"><i class="bi bi-building"></i></div>
+      <h2 class="h5 mb-2">For labs</h2>
+      <p class="text-muted mb-0">Upload lab reports quickly with structured metadata.</p>
+    </div>
+  </div>
+</div>
+
+<div class="hp-card p-4 mt-3">
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+    <div>
+      <div class="fw-semibold">A few words to remember</div>
+      <div class="text-muted small">Healthcare is a journey &mdash; we help you stay organized.</div>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-sm btn-primary" href="{% url 'login' %}">
+        <i class="bi bi-box-arrow-in-right me-1"></i>Login
+      </a>
+      <a class="btn btn-sm btn-outline-primary" href="{% url 'register' %}">
+        <i class="bi bi-person-plus me-1"></i>Register
+      </a>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-lg-4">
+      <div class="hp-card p-3 h-100 border-0 shadow-sm">
+        <figure class="mb-0">
+          <blockquote class="blockquote mb-2">
+            <p class="mb-0 fst-italic">&ldquo;Health is the real wealth.&rdquo;</p>
+          </blockquote>
+          <figcaption class="blockquote-footer mb-0">Hospital Portal</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="col-12 col-lg-4">
+      <div class="hp-card p-3 h-100 border-0 shadow-sm">
+        <figure class="mb-0">
+          <blockquote class="blockquote mb-2">
+            <p class="mb-0 fst-italic">&ldquo;Small steps every day lead to big changes.&rdquo;</p>
+          </blockquote>
+          <figcaption class="blockquote-footer mb-0">Your care team</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="col-12 col-lg-4">
+      <div class="hp-card p-3 h-100 border-0 shadow-sm">
+        <figure class="mb-0">
+          <blockquote class="blockquote mb-2">
+            <p class="mb-0 fst-italic">&ldquo;Care. Clarity. Confidence.&rdquo;</p>
+          </blockquote>
+          <figcaption class="blockquote-footer mb-0">Hospital Portal</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

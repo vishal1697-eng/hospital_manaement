@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | Hospital Portal{% endblock %}
+
+{% block page_content %}
+
+<div class="row justify-content-center">
+  <div class="col-12 col-md-6 col-lg-5">
+    <div class="hp-card p-4 p-md-5">
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <div class="rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
+          <i class="bi bi-hospital fs-4"></i>
+        </div>
+        <div>
+          <h2 class="hp-page-title h4 mb-0">Welcome back</h2>
+          <div class="hp-subtitle small">Sign in to continue</div>
+        </div>
+      </div>
+
+      {% if error %}
+        <div class="alert alert-danger" role="alert">
+          {{ error }}
+        </div>
+      {% endif %}
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label class="form-label">Username</label>
+
+<input type="text" name="username" class="form-control">
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Password</label>
+
+<input type="password" name="password" class="form-control">
+
+</div>
+
+<button class="btn btn-primary w-100" type="submit">
+  <i class="bi bi-box-arrow-in-right me-1"></i>Login
+</button>
+
+</form>
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+  <span class="text-muted small">New here?</span>
+  <a class="text-decoration-none" href="{% url 'register' %}">Create an account</a>
+</div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

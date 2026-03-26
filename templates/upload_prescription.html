@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload Prescription | Hospital Portal{% endblock %}
+
+{% block page_content %}
+
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-8">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <div>
+        <h1 class="hp-page-title h4 mb-1">Upload prescription</h1>
+        <div class="hp-subtitle small">Attach a file and optional notes for the patient</div>
+      </div>
+      <a class="btn btn-outline-secondary btn-sm" href="{% url 'doctor_appointments' %}">
+        <i class="bi bi-arrow-left me-1"></i>Back
+      </a>
+    </div>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+{% if existing %}
+<div class="alert alert-info">
+Prescription already uploaded for this appointment.
+</div>
+{% endif %}
+
+<div class="hp-card p-3 p-md-4">
+<form method="POST" enctype="multipart/form-data" class="row g-3">
+
+{% csrf_token %}
+
+<div class="col-12">
+  <label class="form-label">Prescription file</label>
+  <input type="file" name="file" class="form-control" required>
+</div>
+
+<div class="col-12">
+  <label class="form-label">Doctor notes (optional)</label>
+  <textarea name="notes" class="form-control" rows="4" placeholder="Add any instructions or notes..."></textarea>
+</div>
+
+<div class="col-12 d-flex justify-content-end">
+  <button class="btn btn-primary" type="submit">
+    <i class="bi bi-cloud-upload me-1"></i>Upload
+  </button>
+</div>
+
+</form>
+</div>
+  </div>
+</div>
+
+{% endblock %}

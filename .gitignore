@@ -1,0 +1,25 @@
+### Django / Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.pyo
+*.log
+
+### Virtualenv
+.venv/
+venv/
+env/
+
+### Environment / secrets
+.env
+
+### Django local artifacts
+db.sqlite3
+media/
+staticfiles/
+
+### OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
